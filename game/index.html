@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Observatory — a spot-the-difference hunt</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="app" aria-label="Paper Observatory spot the difference game">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <h1>Paper Observatory</h1>
+        <p id="level-name">Level 1 · Rooftop Observatory</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat found-stat">
+        <span class="stat-label">Differences</span>
+        <strong id="found-count">Found 0 / 7 — 7 remain</strong>
+        <div class="pips" id="found-pips" aria-hidden="true"></div>
+      </div>
+      <div class="stat timer-stat">
+        <span class="stat-label">Time</span>
+        <strong id="timer">3:00</strong>
+        <div class="timer-track"><div id="timer-bar"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <strong id="score">0</strong>
+        <span class="stat-sub" id="combo">combo ×1</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Strikes</span>
+        <strong id="strikes">○ ○ ○</strong>
+        <span class="stat-sub">wrong = −10s</span>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="hint-btn" type="button">✧ Hint <span id="hint-count">(3)</span></button>
+      <button id="pause-btn" type="button">Pause</button>
+      <button id="restart-btn" type="button">Restart</button>
+      <button id="menu-btn" type="button">Menu</button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-note">click either picture</span></figcaption>
+      <canvas id="panel-left" width="560" height="460" aria-label="Original picture"></canvas>
+    </figure>
+    <div class="divider" aria-hidden="true"><span>✦</span></div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag altered">Altered</span><span class="panel-note">small celestial changes hide here</span></figcaption>
+      <canvas id="panel-right" width="560" height="460" aria-label="Altered picture"></canvas>
+    </figure>
+
+    <div id="overlay">
+      <div class="card" id="overlay-card"></div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer id="foot">
+    <span>Find every difference before the paper sky folds shut.</span>
+    <span class="keys"><kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>P</kbd> pause · quick finds build your combo</span>
+  </footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
